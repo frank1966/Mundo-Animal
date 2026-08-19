@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Menú interactivo de categorías de animales del reino animal. Explora mamíferos, aves, reptiles, anfibios, peces e invertebrados.">
+    <title>Reino Animalia | Menú de Categorías de Animales</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Decor Elements -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Animalia<span>Explorer</span></h1>
+                    <p>Catálogo & Menú Interactivo del Reino Animal</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar animal, especie o hábitat..." aria-label="Buscar animal">
+                    <button class="clear-search" id="clearSearch" title="Limpiar búsqueda" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                
+                <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Daily Animal Fact Banner -->
+    <section class="fact-banner container">
+        <div class="fact-card">
+            <div class="fact-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="fact-content">
+                <span class="fact-tag">¿Sabías que?</span>
+                <p id="factText">Cargando un dato curioso del mundo animal...</p>
+            </div>
+            <button class="btn-icon" id="newFactBtn" title="Otro dato curioso">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+        </div>
+    </section>
+
+    <main class="container main-layout">
+        <!-- Sidebar Navigation Menu (Categories Menu) -->
+        <aside class="sidebar">
+            <div class="menu-card">
+                <div class="menu-header">
+                    <h2><i class="fa-solid fa-layer-group"></i> Categorías</h2>
+                    <span class="badge-count" id="totalCount">36 Especies</span>
+                </div>
+
+                <!-- Navigation Tabs Menu -->
+                <nav class="category-menu" role="tablist" aria-label="Categorías de animales">
+                    <button class="menu-item active" data-category="all" role="tab" aria-selected="true" id="tab-all">
+                        <div class="menu-item-icon all-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Todas las Especies</span>
+                            <span class="subtitle">Explora todo el catálogo</span>
+                        </div>
+                        <span class="badge" id="count-all">36</span>
+                    </button>
+
+                    <button class="menu-item" data-category="mamiferos" role="tab" aria-selected="false" id="tab-mamiferos">
+                        <div class="menu-item-icon mamiferos-icon">
+                            <i class="fa-solid fa-hippo"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Mamíferos</span>
+                            <span class="subtitle">Leones, Ballenas, Pandas...</span>
+                        </div>
+                        <span class="badge" id="count-mamiferos">6</span>
+                    </button>
+
+                    <button class="menu-item" data-category="aves" role="tab" aria-selected="false" id="tab-aves">
+                        <div class="menu-item-icon aves-icon">
+                            <i class="fa-solid fa-crow"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Aves</span>
+                            <span class="subtitle">Águilas, Colibríes, Pingüinos...</span>
+                        </div>
+                        <span class="badge" id="count-aves">6</span>
+                    </button>
+
+                    <button class="menu-item" data-category="reptiles" role="tab" aria-selected="false" id="tab-reptiles">
+                        <div class="menu-item-icon reptiles-icon">
+                            <i class="fa-solid fa-dragon"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Reptiles</span>
+                            <span class="subtitle">Cocodrilos, Camaleones, Cobras...</span>
+                        </div>
+                        <span class="badge" id="count-reptiles">6</span>
+                    </button>
+
+                    <button class="menu-item" data-category="anfibios" role="tab" aria-selected="false" id="tab-anfibios">
+                        <div class="menu-item-icon anfibios-icon">
+                            <i class="fa-solid fa-frog"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Anfibios</span>
+                            <span class="subtitle">Axolotes, Ranas, Salamandras...</span>
+                        </div>
+                        <span class="badge" id="count-anfibios">6</span>
+                    </button>
+
+                    <button class="menu-item" data-category="peces" role="tab" aria-selected="false" id="tab-peces">
+                        <div class="menu-item-icon peces-icon">
+                            <i class="fa-solid fa-fish-fins"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Peces</span>
+                            <span class="subtitle">Tiburones, Pez Payaso, Mantas...</span>
+                        </div>
+                        <span class="badge" id="count-peces">6</span>
+                    </button>
+
+                    <button class="menu-item" data-category="invertebrados" role="tab" aria-selected="false" id="tab-invertebrados">
+                        <div class="menu-item-icon invertebrados-icon">
+                            <i class="fa-solid fa-bugs"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Invertebrados</span>
+                            <span class="subtitle">Pulpos, Mariposas, Medusas...</span>
+                        </div>
+                        <span class="badge" id="count-invertebrados">6</span>
+                    </button>
+
+                    <div class="menu-divider"></div>
+
+                    <button class="menu-item favorite-item" data-category="favoritos" role="tab" aria-selected="false" id="tab-favoritos">
+                        <div class="menu-item-icon fav-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div class="menu-item-info">
+                            <span class="title">Mis Favoritos</span>
+                            <span class="subtitle">Animales guardados</span>
+                        </div>
+                        <span class="badge badge-fav" id="count-favoritos">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filter-card">
+                <h3><i class="fa-solid fa-sliders"></i> Filtros Adicionales</h3>
+                
+                <div class="filter-group">
+                    <label for="habitatFilter"><i class="fa-solid fa-tree"></i> Hábitat</label>
+                    <select id="habitatFilter" class="custom-select">
+                        <option value="all">Todos los hábitats</option>
+                        <option value="Terrestre">Terrestre</option>
+                        <option value="Acuático">Acuático / Marino</option>
+                        <option value="Aéreo">Aéreo / Volador</option>
+                        <option value="Dulceacuícola">Agua Dulce</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="dietFilter"><i class="fa-solid fa-utensils"></i> Alimentación</label>
+                    <select id="dietFilter" class="custom-select">
+                        <option value="all">Todas las dietas</option>
+                        <option value="Carnívoro">Carnívoro</option>
+                        <option value="Herbívoro">Herbívoro</option>
+                        <option value="Omnívoro">Omnívoro</option>
+                    </select>
+                </div>
+
+                <button class="btn-secondary" id="resetFiltersBtn">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> Restablecer Filtros
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <section class="content-area">
+            <!-- Controls Bar -->
+            <div class="controls-bar">
+                <div class="category-title-display">
+                    <h2 id="activeCategoryTitle">Todas las Especies</h2>
+                    <p id="activeCategoryDesc">Mostrando la colección biológica completa.</p>
+                </div>
+
+                <div class="view-controls">
+                    <span class="sort-label">Vista:</span>
+                    <button class="view-btn active" id="gridViewBtn" title="Vista Cuadrícula">
+                        <i class="fa-solid fa-grip"></i>
+                    </button>
+                    <button class="view-btn" id="listViewBtn" title="Vista Lista">
+                        <i class="fa-solid fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Animals Grid / Container -->
+            <div class="animals-grid grid-view" id="animalsGrid">
+                <!-- Animal cards loaded dynamically by JavaScript -->
+            </div>
+
+            <!-- Empty state when no matches -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                </div>
+                <h3>No se encontraron animales</h3>
+                <p>Intenta cambiar los términos de búsqueda o ajustar los filtros seleccionados.</p>
+                <button class="btn-primary" id="clearFiltersBtn">
+                    <i class="fa-solid fa-filter-circle-xmark"></i> Ver Todos los Animales
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Detailed Animal View -->
+    <div class="modal-overlay" id="animalModal" tabIndex="-1" aria-hidden="true">
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="modal-body" id="modalBody">
+                <!-- Content injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p><i class="fa-solid fa-leaf"></i> <strong>Animalia Explorer</strong> &copy; 2026 - Guía Visual Educativa del Reino Animal</p>
+            <div class="footer-links">
+                <a href="#tab-mamiferos" onclick="selectCategoryNav('mamiferos')">Mamíferos</a> &bull;
+                <a href="#tab-aves" onclick="selectCategoryNav('aves')">Aves</a> &bull;
+                <a href="#tab-reptiles" onclick="selectCategoryNav('reptiles')">Reptiles</a> &bull;
+                <a href="#tab-anfibios" onclick="selectCategoryNav('anfibios')">Anfibios</a> &bull;
+                <a href="#tab-peces" onclick="selectCategoryNav('peces')">Peces</a> &bull;
+                <a href="#tab-invertebrados" onclick="selectCategoryNav('invertebrados')">Invertebrados</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
